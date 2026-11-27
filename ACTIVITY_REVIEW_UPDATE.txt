@@ -1,0 +1,39 @@
+HALLOWEEN CHRONICLES V3 — ACTIVITY REVIEW UPDATE
+
+This update adds a safe, read-only review path for completed learning activities.
+
+HOUSE 1 — PUMPKIN HOUSE
+- The completion screen now includes REVIEW ACTIVITY.
+- The review screen restores selected picture cards and the student's saved sentences.
+- Picture selection and sentence fields are read-only during review.
+- BACK TO COMPLETION returns to the completion screen without changing progress.
+
+HOUSE 2 — WITCH'S HOUSE
+- The completion screen now includes REVIEW ACTIVITY.
+- The review screen restores the student's saved chronological event order.
+- Move controls and the completion/check button are disabled during review.
+- BACK TO COMPLETION returns to the completion screen without changing progress.
+
+HOUSE 3 — GHOST HOUSE
+- The completion screen now includes REVIEW ACTIVITY.
+- The review screen restores the saved recount draft and the three self-check selections.
+- The text area and checkboxes are read-only during review.
+- BACK TO COMPLETION returns to the completion screen without changing progress.
+
+FINAL ADVENTURE
+- The final completion screen continues to provide REVIEW FINAL ADVENTURE.
+- No learning activity review button is shown there because the Final Adventure is the story ending, not one of the three worksheet activities.
+
+DATA AND PROGRESS
+- Existing localStorage key and saved fields are retained.
+- Review mode does not reset or overwrite completed activity data.
+- Collected clues, map unlocks, and completion flags remain unchanged.
+
+VALIDATION PERFORMED
+- JavaScript syntax check passed with Node.js.
+- HTML parsed; no duplicate element IDs found.
+- All local src/href references in index.html resolve to files in the project.
+- New review buttons are present in HTML and are wired in script.js.
+- Review-mode guards are present for picture selection, ordering controls, text editing, checkboxes, and completion actions.
+
+Please open the updated project with Live Server for a final visual check on the target computer and browser.

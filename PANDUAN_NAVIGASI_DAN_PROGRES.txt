@@ -1,0 +1,81 @@
+HALLOWEEN CHRONICLES V3 — PANDUAN NAVIGASI & PROGRES
+=====================================================
+
+RUTE UTAMA
+----------
+Main Menu → Opening Forest → Town Square → Adventure Map → Pumpkin House → Witch's House → Ghost House → Old Oak Tree / Treasure Hunt.
+
+Setiap rumah harus diselesaikan secara berurutan. Map memberi status Available, Locked, atau Completed. Lokasi yang Completed tetap dapat dibuka lagi untuk membaca cerita dan aktivitas tanpa kehilangan progres.
+
+HOUSE 1 — PUMPKIN HOUSE
+----------------------
+- Ikuti scene 01–04 dan jawab Pumpkin Guardian's Riddle.
+- Pilih minimal tiga gambar pada Create Your Story.
+- Tulis kalimat Simple Past untuk setiap gambar terpilih.
+- Setelah aktivitas selesai, Scene 05 memperlihatkan kartu UNDER.
+- Klik Collect UNDER. Pumpkin House selesai dan Witch's House terbuka.
+- Review tersedia untuk Story, Riddle, Clue, dan Activity.
+
+HOUSE 2 — WITCH'S HOUSE
+----------------------
+- Scene 01: Molly mengelus kucing hitam di luar rumah.
+- Scene 02: Witch mendengar suara kucing dan membuka pintu.
+- Scene 03: Ketiga teman berada di dalam rumah dan mendengar riddle.
+- Jawaban riddle: A witch! Sally menjawab.
+- Scene 04: Sally menjawab; Witch tertawa.
+- Aktivitas Put the Story in Order: susun lima peristiwa dari Pumpkin House menuju Witch's House. Gunakan First, Next, Then, After that, Finally. Tombol CHECK MY STORY ORDER harus dipakai untuk memeriksa jawaban; saat benar, tekan tombol Continue untuk melihat clue.
+- Scene 05 memperlihatkan kartu THE OLD. Collect THE OLD untuk membuka Ghost House.
+- Review tersedia untuk Story, Riddle, Clue, dan Activity.
+
+HOUSE 3 — GHOST HOUSE
+---------------------
+- Scene 01: ketiga teman tiba di rumah Gothic.
+- Scene 02: Jack mengetuk pintu; Sally dan Molly terlihat takut; pintu tetap tertutup.
+- Scene 03: Ghost humanoid transparan muncul dari belakang mereka.
+- Jawaban riddle: A tree! Molly menjawab.
+- Scene 04: Molly berpikir dan menjawab; Ghost menunggu.
+- Aktivitas Tell Your Halloween Story: tulis satu recount text yang menghubungkan Town Square, Pumpkin House, Witch's House, dan Ghost House. Gunakan Simple Past dan sequence words. Centang checklist mandiri untuk Simple Past, sequence words, dan chronological order.
+- Scene 05 memperlihatkan kartu OAK TREE. Collect OAK TREE untuk membuka Old Oak Tree.
+- Review tersedia untuk Story, Riddle, Clue, dan draft recount.
+
+FINAL ADVENTURE — TREASURE HUNT
+-------------------------------
+1. Scene 01: tiga clue dibaca dan disusun: UNDER – THE OLD – OAK TREE.
+2. Scene 02: Jack, Sally, dan Molly mengikuti peta menuju pohon ek tua.
+3. Scene 03: mereka menemukan peti di antara akar pohon. Peti masih tertutup.
+4. Scene 04: mereka membuka peti dan menemukan permen, cokelat, serta hadiah.
+5. Layar The End menandai petualangan selesai.
+
+CLUE JOURNAL
+------------
+- Hanya clue yang sudah dikumpulkan yang ditampilkan.
+- Sebelum clue pertama, journal menampilkan pesan bahwa belum ada clue yang dikumpulkan.
+- Setelah Pumpkin: UNDER (1/3).
+- Setelah Witch: UNDER dan THE OLD (2/3).
+- Setelah Ghost: UNDER, THE OLD, dan OAK TREE (3/3).
+- Clue dari rumah berikutnya tidak muncul sebelum diperoleh.
+
+BACK, REVIEW, REFRESH
+---------------------
+- Tombol Previous Scene mengembalikan ke adegan sebelumnya.
+- Tombol Adventure Map membawa pemain ke map tanpa menghapus progres.
+- Hotspot lokasi Completed dapat digunakan untuk membuka ulang cerita.
+- Refresh tidak menghapus progres selama menggunakan browser dan alamat/port yang sama.
+- Tombol Escape menutup panel yang terbuka atau kembali ke layar sebelumnya jika tersedia.
+
+SETTINGS & RESET
+----------------
+1. Buka SETTINGS dari menu, map, atau scene rumah.
+2. Pilih RESET GAME PROGRESS.
+3. KEEP MY PROGRESS membatalkan reset.
+4. YES, RESET menghapus jawaban, clue, status rumah, pilihan gambar, draft, checklist, dan progres treasure hunt.
+5. Setelah reset, Town Square tetap menjadi titik awal dan Pumpkin House kembali menjadi lokasi pertama yang tersedia. Witch, Ghost, dan Old Oak Tree terkunci kembali.
+
+CATATAN PEMBELAJARAN
+--------------------
+Tiga nama House pada worksheet adalah tugas pembelajaran, bukan lokasi map:
+- Worksheet House 1 = Create Your Story (diintegrasikan ke Pumpkin House).
+- Worksheet House 2 = Put the Story in Order (diintegrasikan ke Witch's House).
+- Worksheet House 3 = Tell Your Halloween Story (diintegrasikan ke Ghost House).
+
+Siswa tetap dapat menggunakan worksheet cetak. Website adalah pendukung visual, latihan, dan storytelling; penilaian kualitas bahasa dan kolaborasi tetap dilakukan oleh guru berdasarkan rubric DOCX.

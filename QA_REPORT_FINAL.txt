@@ -1,0 +1,28 @@
+HALLOWEEN CHRONICLES V3 — FINAL QA REPORT (ACTIVITY REVIEW PATCH)
+
+Base: Halloween_Chronicles_V3_Full_Adventure_Integrated.zip
+Patch: Activity Review on each completed learning-house screen
+
+STATIC VALIDATION
+[PASS] Node.js syntax check: script.js
+[PASS] HTML parser: no duplicate IDs
+[PASS] HTML local asset references: all src/href paths exist
+[PASS] New HTML controls: all three review controls exist
+[PASS] New JavaScript bindings: all three review controls are queried and wired
+[PASS] Review-mode guards: pumpkin picture selection, witch ordering, ghost draft and checklist, and activity completion controls
+
+FEATURE BEHAVIOR IMPLEMENTED
+[PASS] Pumpkin House completion screen -> Review Activity
+[PASS] Pumpkin review restores selected pictures and saved sentences
+[PASS] Pumpkin review is read-only and returns to completion
+[PASS] Witch House completion screen -> Review Activity
+[PASS] Witch review restores saved event order and disables move/check controls
+[PASS] Witch review returns to completion
+[PASS] Ghost House completion screen -> Review Activity
+[PASS] Ghost review restores recount draft and self-check states
+[PASS] Ghost review is read-only and returns to completion
+[PASS] Final Adventure keeps Review Final Adventure and hides Review Activity
+[PASS] Existing progress storage key and data fields retained
+
+LIMITATION
+A full graphical browser interaction test could not be run in this execution environment. The project should be opened with Live Server on the user's computer for final visual confirmation. This report does not claim a live test on the user's local browser.

@@ -1,0 +1,24 @@
+ASSET CHANGELOG — 14 ILUSTRASI BARU
+==================================
+
+WITCH HOUSE — assets/scenes/witch-house/
+01-arriving-witch-house.png          (Molly mengelus kucing hitam di luar rumah)
+02-witch-opens-door.png              (Witch membuka pintu setelah mendengar kucing)
+03-witch-riddle.png                  (Witch memberikan teka-teki di dalam rumah)
+04-answering-riddle.png              (Sally menjawab “A witch!”)
+05-receiving-second-clue.png         (Witch menyerahkan clue THE OLD)
+
+GHOST HOUSE — assets/scenes/ghost-house/
+01-arriving-ghost-house.png          (Ketiga teman tiba di Ghost House)
+02-knocking-ghost-house.png          (Jack mengetuk pintu; teman-temannya cemas)
+03-ghost-appears.png                 (Ghost muncul tiba-tiba di belakang mereka)
+04-solving-final-riddle.png          (Molly berpikir dan menjawab “A tree!”)
+05-receiving-final-clue.png          (Ghost memberikan clue OAK TREE)
+
+FINAL ADVENTURE — assets/scenes/final-adventure/
+01-putting-clues-together.png        (UNDER – THE OLD – OAK TREE)
+02-following-map-to-oak-tree.png     (Mereka mengikuti peta menuju pohon ek)
+03-finding-hidden-treasure.png       (Peti ditemukan di antara akar pohon)
+04-opening-halloween-treasure.png   (Peti terbuka; permen, cokelat, dan hadiah)
+
+Semua nama file di atas sudah dipakai sebagai sumber scene pada script.js dan/atau stage terkait. Jangan ubah nama atau lokasi tanpa memperbarui referensi kode.

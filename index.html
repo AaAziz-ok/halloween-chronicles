@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0C11">
+  <meta name="description" content="Halloween Chronicles — A mysterious Halloween adventure.">
+  <title>Halloween Chronicles</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="main-menu" id="mainMenu">
+    <!-- Static illustration: forest, moon, mansion and path -->
+    <div class="background-layer" aria-hidden="true"></div>
+
+    <!-- Separate cloud image: the CSS moves this layer independently -->
+    <img
+      class="cloud-layer"
+      src="assets/backgrounds/cloud-layer.png"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
+
+    <!-- Soft drifting mist -->
+    <div class="ambient-fog fog-one" aria-hidden="true"></div>
+    <div class="ambient-fog fog-two" aria-hidden="true"></div>
+
+    <!-- Separate glow and lantern sprite; lantern pivots from its top -->
+    <div class="lantern-glow" aria-hidden="true"></div>
+    <img
+      class="lantern-swing"
+      src="assets/decorations/lantern.png"
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+    >
+
+    <!-- Moving autumn leaves replace the animated bats. Each is an inline SVG. -->
+    <div class="leaf-container" aria-hidden="true">
+      <span class="leaf leaf-one leaf-orange">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+      <span class="leaf leaf-two leaf-sage">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+      <span class="leaf leaf-three leaf-burnt">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+      <span class="leaf leaf-four leaf-orange">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+      <span class="leaf leaf-five leaf-sage">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+      <span class="leaf leaf-six leaf-burnt">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+      <span class="leaf leaf-seven leaf-orange">
+        <svg class="leaf-svg" viewBox="0 0 64 64">
+          <path class="leaf-body" d="M8 52C9 30 20 8 55 7C56 34 40 55 8 52Z"/>
+          <path class="leaf-vein" d="M9 52C24 39 36 25 53 9M25 38L20 23M35 29L44 31M17 45L13 36"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Main title and navigation -->
+    <section class="menu-content" aria-label="Main menu">
+      <header class="game-heading">
+        <p class="eyebrow">A MYSTERIOUS ADVENTURE</p>
+        <h1>HALLOWEEN <span>CHRONICLES</span></h1>
+        <p class="tagline">A Mysterious Journey Begins...</p>
+      </header>
+
+      <nav class="menu-buttons" aria-label="Game navigation">
+        <button class="menu-button play-button" id="playButton" type="button">
+          <svg class="button-icon play-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.1a1.2 1.2 0 0 1 0 2L8.6 20.1c-.7.5-1.6 0-1.6-.9V4.8Z" fill="currentColor"/>
+          </svg>
+          <span>PLAY</span>
+        </button>
+
+        <button class="menu-button secondary-button" id="instructionsButton" type="button">
+          <svg class="button-icon" viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M2 3.5c5-1.8 9.4-.8 14 2.2v16c-4.6-3-9-4-14-2.2v-16ZM30 3.5c-5-1.8-9.4-.8-14 2.2v16c4.6-3 9-4 14-2.2v-16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M7 8c2.5-.5 4.5.1 6.5 1.2M7 12c2.5-.5 4.5.1 6.5 1.2M25 8c-2.5-.5-4.5.1-6.5 1.2M25 12c-2.5-.5-4.5.1-6.5 1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>HOW TO PLAY</span>
+        </button>
+
+        <button class="menu-button secondary-button" id="settingsButton" type="button">
+          <svg class="button-icon settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm0-6.1 1.2 2.2 2.5.6 2.1-1.3 2 2-1.3 2.1.6 2.5 2.2 1.2v2.9l-2.2 1.2-.6 2.5 1.3 2.1-2 2-2.1-1.3-2.5.6L12 23l-1.2-2.2-2.5-.6-2.1 1.3-2-2 1.3-2.1-.6-2.5L2.7 13v-2.9l2.2-1.2.6-2.5-1.3-2.1 2-2 2.1 1.3 2.5-.6L12 2.2Z" fill="currentColor" transform="translate(0 -0.5) scale(1 .96)"/>
+          </svg>
+          <span>SETTINGS</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Three individual character sprites -->
+    <section class="character-group" aria-label="Jack, Sally, and Molly">
+      <img src="assets/characters/jack/jack-back.png" alt="Jack" class="character jack" draggable="false">
+      <img src="assets/characters/sally/sally-back.png" alt="Sally" class="character sally" draggable="false">
+      <img src="assets/characters/molly/molly-back.png" alt="Molly" class="character molly" draggable="false">
+    </section>
+
+    <!-- The Haunted Grimoire: shared book interface for How to Play and Settings -->
+    <div class="modal" id="infoModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="book-pages">
+          <!-- Decorative left page -->
+          <section class="book-page book-page-left" aria-hidden="true">
+            <p class="book-page-kicker">FIELD GUIDE · NO. 01</p>
+
+            <div class="book-moon-seal">
+              <span class="moon-symbol">☾</span>
+              <span class="seal-star seal-star-one">✦</span>
+              <span class="seal-star seal-star-two">✧</span>
+              <span class="seal-dot">•</span>
+            </div>
+
+            <h3 class="book-page-title">THE HAUNTED<br>GRIMOIRE</h3>
+            <div class="book-page-divider"><span>✦</span></div>
+            <p class="book-page-copy">A collection of secrets, clues, and curious things from the Halloween world.</p>
+            <p class="book-page-footnote">TURN THE PAGE<br>AND BEGIN YOUR JOURNEY</p>
+            <span class="book-page-number">01</span>
+          </section>
+
+          <!-- The right page receives the selected menu content -->
+          <section class="book-page book-page-right">
+            <button class="modal-close" id="closeModalButton" type="button" aria-label="Close book">×</button>
+            <p class="modal-eyebrow">HALLOWEEN CHRONICLES</p>
+            <h2 id="modalTitle">The Adventure Begins</h2>
+            <div class="modal-body" id="modalBody"></div>
+            <button class="modal-confirm" id="modalConfirmButton" type="button">CONTINUE</button>
+            <span class="book-page-number book-page-number-right">02</span>
+          </section>
+        </div>
+
+        <!-- The front cover flips away to reveal the pages underneath -->
+        <div class="book-cover" aria-hidden="true">
+          <div class="book-cover-art">
+            <span class="cover-overline">HALLOWEEN CHRONICLES</span>
+            <span class="cover-emblem">☾</span>
+            <span class="cover-title">THE HAUNTED<br>GRIMOIRE</span>
+            <span class="cover-divider">✦ &nbsp; ✧ &nbsp; ✦</span>
+            <span class="cover-subtitle">A MYSTERIOUS ADVENTURE</span>
+            <span class="cover-corner cover-corner-top-left"></span>
+            <span class="cover-corner cover-corner-top-right"></span>
+            <span class="cover-corner cover-corner-bottom-left"></span>
+            <span class="cover-corner cover-corner-bottom-right"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- OPENING FOREST: a short bridge between the Grimoire and Town Square. -->
+    <section class="opening-scene" id="openingScene" aria-hidden="true" aria-label="The forest path">
+      <div class="opening-background" aria-hidden="true"></div>
+      <div class="opening-vignette" aria-hidden="true"></div>
+      <div class="opening-characters" aria-label="Jack, Sally, and Molly" hidden>
+        <img src="assets/characters/jack/jack-back.png" alt="Jack" class="opening-character opening-jack" draggable="false">
+        <img src="assets/characters/sally/sally-back.png" alt="Sally" class="opening-character opening-sally" draggable="false">
+        <img src="assets/characters/molly/molly-back.png" alt="Molly" class="opening-character opening-molly" draggable="false">
+      </div>
+      <div class="opening-caption">
+        <p class="opening-eyebrow">THE JOURNEY BEGINS</p>
+        <p>The three friends followed the forest path toward the town square.</p>
+        <div class="opening-caption-actions">
+          <button class="house-secondary-button" id="openingBackButton" type="button">← BACK TO MAIN MENU</button>
+          <button class="town-action-button" id="enterTownButton" type="button">ENTER TOWN SQUARE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOWN STORY: five approved illustrated scenes, followed by the standalone master map. -->
+    <section class="town-story-scene" id="townStoryScene" aria-hidden="true" aria-label="Town Square story">
+      <div class="town-story-backdrop" aria-hidden="true">
+        <img id="townStoryBackdrop" src="assets/scenes/town-square/01-arriving.png" alt="" draggable="false">
+      </div>
+      <div class="town-story-vignette" aria-hidden="true"></div>
+      <img
+        class="town-story-image"
+        id="townStoryImage"
+        src="assets/scenes/town-square/01-arriving.png"
+        alt="Jack, Sally, and Molly arriving at the Halloween town square"
+        draggable="false"
+      >
+
+      <div class="town-dialogue" id="townDialogue" role="group" aria-labelledby="townSpeaker">
+        <div class="town-dialogue-copy">
+          <p class="town-speaker" id="townSpeaker">THE THREE TRAVELERS</p>
+          <p class="town-dialogue-text" id="townDialogueText">Jack, Sally, and Molly have arrived at the quiet town square.</p>
+        </div>
+        <div class="town-dialogue-actions">
+          <span class="town-scene-counter" id="townSceneCounter">SCENE 1 OF 6</span>
+          <button class="house-secondary-button town-previous-button" id="townPreviousButton" type="button">← BACK TO OPENING</button>
+          <button class="town-action-button" id="townNextButton" type="button">LOOK AROUND</button>
+        </div>
+      </div>
+
+      <!-- The fullscreen map uses the standalone master image, never a second map variant. -->
+      <section class="map-fullscreen-ui" id="mapFullscreenUI" aria-hidden="true" aria-label="Halloween adventure map">
+        <div class="map-screen-heading">
+          <p class="map-screen-eyebrow">HALLOWEEN CHRONICLES</p>
+          <h2>THE MYSTERIOUS MAP</h2>
+          <p>Five places. Three clues. One hidden treasure.</p>
+        </div>
+        <button class="house-secondary-button map-settings-button" id="mapSettingsButton" type="button" aria-label="Open game settings">⚙ SETTINGS</button>
+
+        <!-- Clickable stops are aligned to the same 1671 x 941 map image. -->
+        <div class="map-hotspots" id="mapHotspots" aria-label="Adventure map destinations">
+          <button class="map-hotspot" type="button" data-map-stop="town-square" style="--x:27.1%;--y:77.9%;" aria-label="Town Square, completed">
+            <span class="map-hotspot-symbol">✓</span>
+            <span class="map-hotspot-label">START</span>
+          </button>
+          <button class="map-hotspot" type="button" data-map-stop="pumpkin-house" style="--x:28.9%;--y:40.3%;" aria-label="Pumpkin House, available">
+            <span class="map-hotspot-symbol">1</span>
+            <span class="map-hotspot-label">PUMPKIN</span>
+          </button>
+          <button class="map-hotspot" type="button" data-map-stop="witch-house" style="--x:51.5%;--y:38.0%;" aria-label="Witch's House, locked">
+            <span class="map-hotspot-symbol">🔒</span>
+            <span class="map-hotspot-label">WITCH</span>
+          </button>
+          <button class="map-hotspot" type="button" data-map-stop="ghost-house" style="--x:77.6%;--y:41.1%;" aria-label="Ghost House, locked">
+            <span class="map-hotspot-symbol">🔒</span>
+            <span class="map-hotspot-label">GHOST</span>
+          </button>
+          <button class="map-hotspot" type="button" data-map-stop="old-oak-tree" style="--x:74.8%;--y:77.7%;" aria-label="Old Oak Tree, locked">
+            <span class="map-hotspot-symbol">🔒</span>
+            <span class="map-hotspot-label">FINISH</span>
+          </button>
+        </div>
+
+        <section class="map-stop-card" id="mapStopCard" hidden role="dialog" aria-modal="false" aria-labelledby="mapStopTitle">
+          <button class="map-stop-close" id="closeMapStopCard" type="button" aria-label="Close location information">×</button>
+          <p class="map-stop-eyebrow" id="mapStopEyebrow">DESTINATION</p>
+          <h3 id="mapStopTitle">Pumpkin House</h3>
+          <p id="mapStopDescription"></p>
+          <p class="map-stop-status" id="mapStopStatus"></p>
+          <button class="map-stop-enter-button" id="enterMapStopButton" type="button" hidden>ENTER PUMPKIN HOUSE</button>
+        </section>
+
+        <button class="town-action-button map-back-button" id="backToTownButton" type="button" aria-label="Return to the Town Square story">BACK TO TOWN STORY</button>
+      </section>
+    </section>
+
+    <!-- PUMPKIN HOUSE: first playable destination, story pictures, riddle, clue, and learning task. -->
+    <section class="pumpkin-house-scene" id="pumpkinHouseScene" aria-hidden="true" aria-label="Pumpkin House challenge">
+      <div class="pumpkin-house-backdrop" aria-hidden="true">
+        <img src="assets/backgrounds/pumpkin-house-bg.png" alt="" draggable="false">
+      </div>
+      <div class="pumpkin-house-vignette" aria-hidden="true"></div>
+
+      <header class="pumpkin-house-topbar">
+        <div class="pumpkin-house-brand">
+          <p>HALLOWEEN CHRONICLES · HOUSE 01</p>
+          <h2>THE PUMPKIN HOUSE</h2>
+        </div>
+        <div class="pumpkin-house-top-actions">
+          <button class="house-secondary-button" id="clueJournalButton" type="button">CLUE JOURNAL · 0/3</button>
+          <button class="house-secondary-button" id="pumpkinSettingsButton" type="button" aria-label="Open game settings">⚙ SETTINGS</button>
+          <button class="house-secondary-button" id="houseBackToMapButton" type="button" aria-label="Return to the adventure map">← ADVENTURE MAP</button>
+        </div>
+      </header>
+
+      <div class="pumpkin-story-stage" id="pumpkinStoryStage">
+        <img class="pumpkin-story-image" id="pumpkinHouseStoryImage" src="assets/scenes/pumpkin-house/01-arriving.png" alt="Jack, Sally, and Molly arriving at the Pumpkin House" draggable="false">
+        <div class="pumpkin-story-dialogue" id="pumpkinHouseDialogue">
+          <div class="pumpkin-story-dialogue-copy">
+            <p class="pumpkin-story-speaker" id="pumpkinHouseSpeaker">THE THREE TRAVELERS</p>
+            <p class="pumpkin-story-text" id="pumpkinHouseDialogueText">Jack, Sally, and Molly arrived at the Pumpkin House.</p>
+          </div>
+          <div class="pumpkin-story-controls">
+            <span class="pumpkin-scene-counter" id="pumpkinSceneCounter">SCENE 1 OF 4</span>
+            <div class="pumpkin-story-nav-buttons">
+              <button class="house-secondary-button pumpkin-previous-button" id="pumpkinStoryPreviousButton" type="button" hidden>← PREVIOUS SCENE</button>
+              <button class="town-action-button" id="pumpkinHouseNextButton" type="button">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guardian's Riddle challenge -->
+      <section class="pumpkin-overlay-panel pumpkin-riddle-screen" id="pumpkinRiddleScreen" hidden aria-labelledby="pumpkinRiddleTitle">
+        <div class="pumpkin-trial-panel">
+          <div class="pumpkin-trial-guardian">
+            <img src="assets/characters/pumpkin-guardian/pumpkin-guardian.png" alt="Pumpkin Guardian" draggable="false">
+            <p>KEEPER OF THE FIRST CLUE</p>
+          </div>
+          <div class="pumpkin-trial-content">
+            <p class="pumpkin-panel-eyebrow">MYSTERY RIDDLE · 01</p>
+            <h2 id="pumpkinRiddleTitle">THE PUMPKIN TRIAL</h2>
+            <p class="pumpkin-guardian-intro">“Before you continue your journey, solve my little riddle, young adventurers!”</p>
+            <div class="pumpkin-riddle-parchment">
+              <span class="parchment-kicker">A LITTLE MYSTERY AWAITS...</span>
+              <p>“I am orange and round. You can make a scary face on me. What am I?”</p>
+              <span class="parchment-flourish" aria-hidden="true">✦ · ✧ · ✦</span>
+            </div>
+            <p class="pumpkin-answer-prompt">CHOOSE THE CORRECT ANSWER</p>
+            <div class="pumpkin-answer-grid" id="pumpkinAnswerChoices">
+              <button class="pumpkin-answer-card" type="button" data-answer="pumpkin">
+                <span class="pumpkin-answer-icon" aria-hidden="true">🎃</span>
+                <span>PUMPKIN</span>
+              </button>
+              <button class="pumpkin-answer-card" type="button" data-answer="witch">
+                <span class="pumpkin-answer-icon" aria-hidden="true">🧙</span>
+                <span>WITCH</span>
+              </button>
+              <button class="pumpkin-answer-card" type="button" data-answer="tree">
+                <span class="pumpkin-answer-icon" aria-hidden="true">🌳</span>
+                <span>TREE</span>
+              </button>
+            </div>
+            <p class="pumpkin-answer-feedback" id="pumpkinAnswerFeedback" role="status" aria-live="polite">Choose one answer to continue.</p>
+            <div class="pumpkin-subscreen-actions">
+              <button class="house-secondary-button" id="pumpkinRiddleBackButton" type="button">← BACK TO STORY</button>
+              <button class="town-action-button pumpkin-reveal-button" id="pumpkinRevealClueButton" type="button" hidden>REVEAL THE FIRST CLUE</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 05 follows the completed learning activity; the player then collects the first clue. -->
+      <section class="pumpkin-overlay-panel pumpkin-clue-reveal-screen" id="pumpkinClueRevealScreen" hidden aria-labelledby="pumpkinClueRevealTitle">
+        <img class="pumpkin-clue-scene-image" src="assets/scenes/pumpkin-house/05-receiving-clue.png" alt="The Pumpkin Guardian gives the first clue to Jack, Sally, and Molly" draggable="false">
+        <div class="pumpkin-clue-reveal-shade" aria-hidden="true"></div>
+        <div class="pumpkin-clue-reveal-card">
+          <div class="pumpkin-clue-reveal-copy">
+            <p class="pumpkin-panel-eyebrow">SCENE 05 OF 05 · FINAL EVENT</p>
+            <h2 id="pumpkinClueRevealTitle">THE FIRST CLUE IS YOURS</h2>
+            <p>“Keep this clue safe. You will need all three clues to find the treasure.”</p>
+          </div>
+          <div class="pumpkin-clue-parchment">
+            <span>FIRST MYSTERY CLUE</span>
+            <strong>UNDER</strong>
+            <small>1 OF 3</small>
+          </div>
+          <div class="pumpkin-clue-reveal-actions">
+            <button class="house-secondary-button" id="pumpkinClueBackButton" type="button">← BACK TO ACTIVITY</button>
+            <button class="town-action-button" id="collectPumpkinClueButton" type="button">COLLECT UNDER</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- House 1 learning task: students select pictures and write their own Simple Past sentences. -->
+      <section class="pumpkin-overlay-panel pumpkin-story-activity-screen" id="pumpkinStoryActivityScreen" hidden aria-labelledby="pumpkinStoryActivityTitle">
+        <div class="pumpkin-learning-panel">
+          <div class="pumpkin-learning-heading">
+            <div>
+              <p class="pumpkin-panel-eyebrow">HOUSE 1 · LEARNING ACTIVITY</p>
+              <h2 id="pumpkinStoryActivityTitle">CREATE YOUR STORY</h2>
+              <p class="pumpkin-learning-instruction">Choose at least three pictures. Look carefully at each event, then write one simple past sentence for every picture you select.</p>
+            </div>
+            <div class="pumpkin-selected-count" id="pumpkinSelectedCount">0 / 5 SELECTED</div>
+          </div>
+
+          <div class="pumpkin-picture-choice-grid" id="pumpkinPictureChoices">
+            <button class="pumpkin-picture-choice" type="button" data-picture-id="1" aria-pressed="false">
+              <img src="assets/scenes/pumpkin-house/01-arriving.png" alt="The friends arrived at the Pumpkin House" draggable="false">
+              <span><b>01</b> ARRIVING</span>
+            </button>
+            <button class="pumpkin-picture-choice" type="button" data-picture-id="2" aria-pressed="false">
+              <img src="assets/scenes/pumpkin-house/02-knocking-door.png" alt="Jack knocked on the door" draggable="false">
+              <span><b>02</b> KNOCKING</span>
+            </button>
+            <button class="pumpkin-picture-choice" type="button" data-picture-id="3" aria-pressed="false">
+              <img src="assets/scenes/pumpkin-house/03-guardian-opens-door.png" alt="The Pumpkin Guardian opened the door" draggable="false">
+              <span><b>03</b> MEETING THE GUARDIAN</span>
+            </button>
+            <button class="pumpkin-picture-choice" type="button" data-picture-id="4" aria-pressed="false">
+              <img src="assets/scenes/pumpkin-house/04-solving-riddle.png" alt="The friends listened to the Pumpkin Guardian's riddle" draggable="false">
+              <span><b>04</b> SOLVING THE RIDDLE</span>
+            </button>
+            <button class="pumpkin-picture-choice" type="button" data-picture-id="5" aria-pressed="false">
+              <img src="assets/scenes/pumpkin-house/05-receiving-clue.png" alt="The friends received the clue UNDER" draggable="false">
+              <span><b>05</b> RECEIVING THE CLUE</span>
+            </button>
+          </div>
+
+          <div class="pumpkin-sentence-workspace">
+            <div class="pumpkin-sentence-heading">
+              <h3>MAKE YOUR OWN SENTENCES</h3>
+              <p>Write about the pictures you selected. Use the past tense.</p>
+            </div>
+            <div class="pumpkin-sentence-fields" id="pumpkinSentenceFields">
+              <div class="pumpkin-sentence-entry" data-sentence-entry="1" hidden>
+                <label for="pumpkinSentence1">Picture 01 · Arriving</label>
+                <textarea id="pumpkinSentence1" rows="2" maxlength="240" placeholder="Example: They arrived at the Pumpkin House."></textarea>
+              </div>
+              <div class="pumpkin-sentence-entry" data-sentence-entry="2" hidden>
+                <label for="pumpkinSentence2">Picture 02 · Knocking</label>
+                <textarea id="pumpkinSentence2" rows="2" maxlength="240" placeholder="Write what happened in this picture..."></textarea>
+              </div>
+              <div class="pumpkin-sentence-entry" data-sentence-entry="3" hidden>
+                <label for="pumpkinSentence3">Picture 03 · Meeting the Guardian</label>
+                <textarea id="pumpkinSentence3" rows="2" maxlength="240" placeholder="Write what happened in this picture..."></textarea>
+              </div>
+              <div class="pumpkin-sentence-entry" data-sentence-entry="4" hidden>
+                <label for="pumpkinSentence4">Picture 04 · Solving the Riddle</label>
+                <textarea id="pumpkinSentence4" rows="2" maxlength="240" placeholder="Write what happened in this picture..."></textarea>
+              </div>
+              <div class="pumpkin-sentence-entry" data-sentence-entry="5" hidden>
+                <label for="pumpkinSentence5">Picture 05 · Receiving the Clue</label>
+                <textarea id="pumpkinSentence5" rows="2" maxlength="240" placeholder="Write what happened in this picture..."></textarea>
+              </div>
+            </div>
+            <div class="pumpkin-verb-helper" aria-label="Past tense verb help">
+              <span>VERB HELP:</span>
+              <span>arrived</span><span>knocked</span><span>opened</span><span>invited</span><span>entered</span><span>thought</span><span>answered</span><span>gave</span><span>received</span><span>kept</span>
+            </div>
+            <div class="pumpkin-sequence-helper" aria-label="Sequence word help">
+              <span class="pumpkin-helper-label">SEQUENCE WORDS:</span>
+              <span>First</span><span>Next</span><span>Then</span><span>After that</span><span>Finally</span>
+            </div>
+            <p class="pumpkin-activity-feedback" id="pumpkinActivityFeedback" role="status" aria-live="polite">Select at least three pictures to begin writing.</p>
+            <div class="pumpkin-learning-actions">
+              <button class="house-secondary-button" id="pumpkinActivityBackCompletionButton" type="button" hidden>← BACK TO COMPLETION</button>
+              <button class="house-secondary-button" id="pumpkinActivityReviewButton" type="button">REVIEW HOUSE STORY</button>
+              <button class="house-secondary-button" id="pumpkinActivityRiddleButton" type="button">REVIEW RIDDLE</button>
+              <button class="house-secondary-button" id="viewPumpkinClueButton" type="button">VIEW CLUE: UNDER</button>
+              <button class="town-action-button" id="completePumpkinActivityButton" type="button" disabled>COMPLETE HOUSE 1 ACTIVITY</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completion state and clue journal. -->
+      <section class="pumpkin-overlay-panel pumpkin-completion-screen" id="pumpkinCompletionScreen" hidden aria-labelledby="pumpkinCompletionTitle">
+        <div class="pumpkin-completion-card">
+          <img src="assets/characters/pumpkin-guardian/pumpkin-guardian.png" alt="Pumpkin Guardian" draggable="false">
+          <p class="pumpkin-panel-eyebrow">HOUSE 1 CHALLENGE COMPLETE</p>
+          <h2 id="pumpkinCompletionTitle">WELL DONE, ADVENTURERS!</h2>
+          <p>You collected the first clue and created your own sentences from the Pumpkin House picture set.</p>
+          <div class="pumpkin-clue-parchment compact">
+            <span>FIRST MYSTERY CLUE</span>
+            <strong>UNDER</strong>
+            <small>1 OF 3 CLUES COLLECTED</small>
+          </div>
+          <p class="pumpkin-next-destination">NEXT DESTINATION · WITCH'S HOUSE UNLOCKED</p>
+          <div class="pumpkin-completion-actions">
+            <button class="house-secondary-button" id="pumpkinCompletionReviewButton" type="button">REVIEW HOUSE STORY</button>
+            <button class="house-secondary-button" id="pumpkinCompletionRiddleButton" type="button">REVIEW RIDDLE</button>
+            <button class="house-secondary-button" id="pumpkinCompletionClueButton" type="button">VIEW CLUE: UNDER</button>
+            <button class="house-secondary-button" id="pumpkinCompletionActivityButton" type="button">REVIEW ACTIVITY</button>
+            <button class="town-action-button" id="pumpkinCompletionMapButton" type="button">RETURN TO ADVENTURE MAP</button>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Global clue journal: available from every house and the final adventure. -->
+    <section class="clue-journal-panel" id="clueJournalPanel" hidden role="dialog" aria-modal="false" aria-labelledby="clueJournalTitle">
+      <button class="clue-journal-close" id="clueJournalCloseButton" type="button" aria-label="Close clue journal">×</button>
+      <p class="pumpkin-panel-eyebrow">YOUR COLLECTED MYSTERY CLUES</p>
+      <h2 id="clueJournalTitle">CLUE JOURNAL</h2>
+      <div class="clue-journal-slots" id="clueJournalSlots" aria-live="polite"></div>
+      <p class="clue-journal-progress" id="clueJournalProgress">1 OF 3 CLUES COLLECTED</p>
+    </section>
+
+    <!-- WITCH HOUSE, GHOST HOUSE, AND FINAL ADVENTURE share a stable story stage. -->
+    <section class="pumpkin-house-scene extended-house-scene" id="extendedHouseScene" aria-hidden="true" aria-label="Witch House, Ghost House, and final adventure">
+      <div class="pumpkin-house-backdrop" aria-hidden="true">
+        <img id="extendedHouseBackdrop" src="assets/scenes/witch-house/01-arriving-witch-house.png" alt="" draggable="false">
+      </div>
+      <div class="pumpkin-house-vignette" aria-hidden="true"></div>
+
+      <header class="pumpkin-house-topbar">
+        <div class="pumpkin-house-brand">
+          <p id="extendedHouseKicker">HALLOWEEN CHRONICLES · HOUSE 02</p>
+          <h2 id="extendedHouseTitle">THE WITCH'S HOUSE</h2>
+        </div>
+        <div class="pumpkin-house-top-actions">
+          <button class="house-secondary-button" id="extendedClueJournalButton" type="button">CLUE JOURNAL · 1/3</button>
+          <button class="house-secondary-button" id="extendedSettingsButton" type="button">⚙ SETTINGS</button>
+          <button class="house-secondary-button" id="extendedMapButton" type="button">← ADVENTURE MAP</button>
+        </div>
+      </header>
+
+      <div class="pumpkin-story-stage" id="extendedStoryStage">
+        <img class="pumpkin-story-image" id="extendedStoryImage" src="assets/scenes/witch-house/01-arriving-witch-house.png" alt="Jack, Sally, and Molly arriving at the Witch's House" draggable="false">
+        <div class="pumpkin-story-dialogue" id="extendedStoryDialogue">
+          <div class="pumpkin-story-dialogue-copy">
+            <p class="pumpkin-story-speaker" id="extendedStorySpeaker">THE THREE TRAVELERS</p>
+            <p class="pumpkin-story-text" id="extendedStoryText">Jack, Sally, and Molly arrived at the Witch's House.</p>
+          </div>
+          <div class="pumpkin-story-controls">
+            <span class="pumpkin-scene-counter" id="extendedSceneCounter">SCENE 1 OF 4</span>
+            <div class="pumpkin-story-nav-buttons">
+              <button class="house-secondary-button" id="extendedStoryPreviousButton" type="button" hidden>← PREVIOUS SCENE</button>
+              <button class="town-action-button" id="extendedStoryNextButton" type="button">NEXT SCENE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="pumpkin-overlay-panel extended-riddle-screen" id="extendedRiddleScreen" hidden aria-labelledby="extendedRiddleTitle">
+        <div class="pumpkin-trial-panel extended-trial-panel">
+          <div class="extended-guardian-emblem" id="extendedGuardianEmblem" aria-hidden="true">🧙</div>
+          <div class="pumpkin-trial-content">
+            <p class="pumpkin-panel-eyebrow" id="extendedRiddleEyebrow">MYSTERY RIDDLE · 02</p>
+            <h2 id="extendedRiddleTitle">THE WITCH'S RIDDLE</h2>
+            <p class="pumpkin-guardian-intro" id="extendedRiddleIntro">The Witch has one more question for the travelers.</p>
+            <div class="pumpkin-riddle-parchment">
+              <span class="parchment-kicker">A MYSTERY AWAITS...</span>
+              <p id="extendedRiddlePrompt">“I have a hat and a broom. I can fly in the night. Who am I?”</p>
+              <span class="parchment-flourish" aria-hidden="true">✦ · ✧ · ✦</span>
+            </div>
+            <p class="pumpkin-answer-prompt">CHOOSE THE CORRECT ANSWER</p>
+            <div class="pumpkin-answer-grid" id="extendedAnswerChoices"></div>
+            <p class="pumpkin-answer-feedback" id="extendedAnswerFeedback" role="status" aria-live="polite">Choose one answer to continue.</p>
+            <div class="pumpkin-subscreen-actions">
+              <button class="house-secondary-button" id="extendedRiddleBackButton" type="button">← BACK TO STORY</button>
+              <button class="town-action-button" id="extendedRiddleContinueButton" type="button" hidden>CONTINUE TO ACTIVITY</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pumpkin-overlay-panel extended-activity-screen" id="extendedActivityScreen" hidden aria-labelledby="extendedActivityTitle">
+        <div class="extended-activity-panel">
+          <header class="extended-activity-heading">
+            <div>
+              <p class="pumpkin-panel-eyebrow" id="extendedActivityEyebrow">HOUSE 2 · LEARNING ACTIVITY</p>
+              <h2 id="extendedActivityTitle">PUT THE STORY IN ORDER</h2>
+              <p id="extendedActivityInstruction">Arrange the events in chronological order. Use the sequence words to connect each event.</p>
+            </div>
+            <span class="extended-activity-tag" id="extendedActivityTag">ARRANGE</span>
+          </header>
+          <div id="extendedActivityContent" class="extended-activity-content"></div>
+          <p class="extended-activity-feedback" id="extendedActivityFeedback" role="status" aria-live="polite">Complete the activity to continue.</p>
+          <div class="extended-activity-actions">
+            <button class="house-secondary-button" id="extendedActivityBackButton" type="button">← BACK</button>
+            <button class="house-secondary-button" id="extendedActivityReviewButton" type="button">REVIEW HOUSE STORY</button>
+            <button class="town-action-button" id="extendedActivityCompleteButton" type="button" disabled>CHECK MY WORK</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="extended-clue-screen" id="extendedClueScreen" hidden aria-labelledby="extendedClueTitle">
+        <div class="extended-clue-card">
+          <div class="extended-clue-copy">
+            <p class="pumpkin-panel-eyebrow" id="extendedClueEyebrow">SCENE 05 OF 05 · FINAL EVENT</p>
+            <h2 id="extendedClueTitle">THE SECOND CLUE IS YOURS</h2>
+            <p id="extendedClueText">“You now have two clues. One more clue will reveal the treasure's location.”</p>
+          </div>
+          <div class="pumpkin-clue-parchment extended-clue-parchment">
+            <span>HALLOWEEN MYSTERY CLUE</span>
+            <strong id="extendedClueWord">THE OLD</strong>
+            <small id="extendedClueNumber">CLUE 2 OF 3</small>
+          </div>
+          <div class="extended-clue-actions">
+            <button class="house-secondary-button" id="extendedClueBackButton" type="button">← BACK TO ACTIVITY</button>
+            <button class="town-action-button" id="extendedCollectClueButton" type="button">COLLECT THE OLD</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pumpkin-overlay-panel extended-completion-screen" id="extendedCompletionScreen" hidden aria-labelledby="extendedCompletionTitle">
+        <div class="extended-completion-card">
+          <p class="pumpkin-panel-eyebrow" id="extendedCompletionEyebrow">HOUSE CHALLENGE COMPLETE</p>
+          <h2 id="extendedCompletionTitle">WELL DONE, ADVENTURERS!</h2>
+          <p id="extendedCompletionText">You solved the riddle, completed the activity, and collected the clue.</p>
+          <div class="pumpkin-clue-parchment compact extended-completion-clue" id="extendedCompletionClue">
+            <span>MYSTERY CLUE COLLECTED</span>
+            <strong id="extendedCompletionClueWord">THE OLD</strong>
+            <small id="extendedCompletionClueCount">2 OF 3 CLUES COLLECTED</small>
+          </div>
+          <p class="pumpkin-next-destination" id="extendedNextDestination">NEXT DESTINATION · GHOST HOUSE</p>
+          <div class="extended-completion-actions">
+            <button class="house-secondary-button" id="extendedCompletionReviewButton" type="button">REVIEW HOUSE STORY</button>
+            <button class="house-secondary-button" id="extendedCompletionRiddleButton" type="button">REVIEW RIDDLE</button>
+            <button class="house-secondary-button" id="extendedCompletionClueButton" type="button">VIEW COLLECTED CLUE</button>
+            <button class="house-secondary-button" id="extendedCompletionActivityButton" type="button">REVIEW ACTIVITY</button>
+            <button class="town-action-button" id="extendedCompletionMapButton" type="button">RETURN TO ADVENTURE MAP</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="menuMusic" src="assets/audio/menu-theme.mp3" loop preload="none"></audio>
+
+    <!-- MUSIC BUTTON -->
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      type="button"
+      aria-label="Turn music on"
+      aria-pressed="false"
+    >
+      <span class="music-icon">♫</span>
+      <span id="musicLabel">MUSIC OFF</span>
+    </button>
+  </main>
+</body>
+</html>
