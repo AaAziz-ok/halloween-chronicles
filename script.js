@@ -5,35 +5,186 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------
-  // BACKGROUND MUSIC
+  // BACKGROUND MUSIC — MENU + ADVENTURE TRACKS
+  // Music stays off until enabled by the player. The preference
+  // is remembered in this browser, and track changes cross-fade.
   // --------------------------------------------------
   const menuMusic = document.getElementById("menuMusic");
+  const adventureMusic = document.getElementById("adventureMusic");
   const musicToggle = document.getElementById("musicToggle");
   const musicLabel = document.getElementById("musicLabel");
+  const musicStorageKey = "halloweenChroniclesMusicEnabled";
+  const musicVolume = 1;
+  let currentMusicTrack = "menu";
+  // Music is enabled on a first visit; players can turn it off in Settings.
+  // Browsers will only begin playback after the first real user gesture.
+  let musicEnabled = true;
+  let musicFadeTimer = null;
 
-  if (menuMusic && musicToggle && musicLabel) {
-    menuMusic.volume = 1;
-    musicToggle.addEventListener("click", async () => {
-      if (menuMusic.paused) {
-        try {
-          await menuMusic.play();
-          musicToggle.classList.add("is-playing");
-          musicToggle.setAttribute("aria-pressed", "true");
-          musicToggle.setAttribute("aria-label", "Turn music off");
-          musicLabel.textContent = "MUSIC ON";
-        } catch (error) {
-          console.error("Music playback failed:", error);
-          musicLabel.textContent = "TRY AGAIN";
-        }
-      } else {
-        menuMusic.pause();
-        musicToggle.classList.remove("is-playing");
-        musicToggle.setAttribute("aria-pressed", "false");
-        musicToggle.setAttribute("aria-label", "Turn music on");
-        musicLabel.textContent = "MUSIC OFF";
+  try {
+    const savedMusicPreference = window.localStorage.getItem(musicStorageKey);
+    if (savedMusicPreference !== null) {
+      musicEnabled = savedMusicPreference === "true";
+    }
+  } catch (error) {
+    console.warn("Music preference could not be read:", error);
+  }
+
+  [menuMusic, adventureMusic].forEach((audio) => {
+    if (audio) {
+      audio.volume = musicVolume;
+      audio.loop = true;
+    }
+  });
+
+  function syncMusicControls() {
+    const activeAudio = currentMusicTrack === "adventure" ? adventureMusic : menuMusic;
+    const isActuallyPlaying = Boolean(activeAudio && !activeAudio.paused);
+    if (musicToggle && musicLabel) {
+      musicToggle.classList.toggle("is-playing", musicEnabled && isActuallyPlaying);
+      musicToggle.setAttribute("aria-pressed", String(musicEnabled));
+      musicToggle.setAttribute("aria-label", musicEnabled ? "Turn music off" : "Turn music on");
+      musicLabel.textContent = musicEnabled ? "MUSIC ON" : "MUSIC OFF";
+    }
+    const settingsCheckbox = document.getElementById("musicEnabledCheckbox");
+    if (settingsCheckbox) settingsCheckbox.checked = musicEnabled;
+  }
+
+  function stopMusicTracks() {
+    if (musicFadeTimer !== null) {
+      window.clearInterval(musicFadeTimer);
+      musicFadeTimer = null;
+    }
+    [menuMusic, adventureMusic].forEach((audio) => {
+      if (audio) {
+        audio.pause();
+        audio.volume = musicVolume;
       }
     });
+    syncMusicControls();
   }
+
+  function startCurrentMusic() {
+    const activeAudio = currentMusicTrack === "adventure" ? adventureMusic : menuMusic;
+    const otherAudio = currentMusicTrack === "adventure" ? menuMusic : adventureMusic;
+    if (!musicEnabled || !activeAudio) return;
+
+    if (musicFadeTimer !== null) {
+      window.clearInterval(musicFadeTimer);
+      musicFadeTimer = null;
+    }
+    if (otherAudio) otherAudio.pause();
+    activeAudio.volume = musicVolume;
+    const attempt = activeAudio.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch((error) => {
+        console.warn("Background music playback was blocked:", error);
+        if (musicLabel) musicLabel.textContent = "TAP TO PLAY";
+      });
+    }
+    syncMusicControls();
+  }
+
+  function setMusicEnabled(enabled) {
+    musicEnabled = Boolean(enabled);
+    try {
+      window.localStorage.setItem(musicStorageKey, String(musicEnabled));
+    } catch (error) {
+      console.warn("Music preference could not be saved:", error);
+    }
+
+    if (!musicEnabled) {
+      stopMusicTracks();
+      return;
+    }
+    startCurrentMusic();
+    syncMusicControls();
+  }
+
+  function selectMusicTrack(trackName) {
+    const nextTrack = trackName === "adventure" ? "adventure" : "menu";
+    if (nextTrack === currentMusicTrack) {
+      if (musicEnabled) startCurrentMusic();
+      syncMusicControls();
+      return;
+    }
+
+    const previousAudio = currentMusicTrack === "adventure" ? adventureMusic : menuMusic;
+    const nextAudio = nextTrack === "adventure" ? adventureMusic : menuMusic;
+    currentMusicTrack = nextTrack;
+
+    if (!musicEnabled || !nextAudio) {
+      if (previousAudio) previousAudio.pause();
+      if (nextAudio) nextAudio.pause();
+      syncMusicControls();
+      return;
+    }
+
+    if (musicFadeTimer !== null) {
+      window.clearInterval(musicFadeTimer);
+      musicFadeTimer = null;
+    }
+
+    const previousStartVolume = previousAudio && !previousAudio.paused ? previousAudio.volume : 0;
+    nextAudio.volume = 0;
+    const attempt = nextAudio.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch((error) => {
+        console.warn("Adventure music playback was blocked:", error);
+        if (musicFadeTimer !== null) {
+          window.clearInterval(musicFadeTimer);
+          musicFadeTimer = null;
+        }
+        nextAudio.pause();
+        nextAudio.volume = musicVolume;
+        if (previousAudio && previousStartVolume > 0) {
+          previousAudio.volume = musicVolume;
+          currentMusicTrack = previousAudio === adventureMusic ? "adventure" : "menu";
+        }
+        syncMusicControls();
+      });
+    }
+
+    const duration = 650;
+    const steps = 20;
+    let step = 0;
+    musicFadeTimer = window.setInterval(() => {
+      step += 1;
+      const progress = Math.min(step / steps, 1);
+      nextAudio.volume = musicVolume * progress;
+      if (previousAudio && previousStartVolume > 0) {
+        previousAudio.volume = previousStartVolume * (1 - progress);
+      }
+      if (progress >= 1) {
+        window.clearInterval(musicFadeTimer);
+        musicFadeTimer = null;
+        if (previousAudio) {
+          previousAudio.pause();
+          previousAudio.volume = musicVolume;
+        }
+        nextAudio.volume = musicVolume;
+      }
+    }, duration / steps);
+    syncMusicControls();
+  }
+
+  if (musicToggle) {
+    musicToggle.addEventListener("click", () => setMusicEnabled(!musicEnabled));
+  }
+
+  // A saved ON preference may resume only after the browser receives a
+  // real user gesture; this avoids unreliable autoplay on mobile browsers.
+  if (musicEnabled) {
+    const resumeSavedMusic = (event) => {
+      if (event && event.target instanceof Element && event.target.closest("#musicToggle")) return;
+      if (musicEnabled) startCurrentMusic();
+      document.removeEventListener("pointerdown", resumeSavedMusic, true);
+      document.removeEventListener("keydown", resumeSavedMusic, true);
+    };
+    document.addEventListener("pointerdown", resumeSavedMusic, true);
+    document.addEventListener("keydown", resumeSavedMusic, true);
+  }
+  syncMusicControls();
 
   // --------------------------------------------------
   // ELEMENTS
@@ -127,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const extendedStoryText = document.getElementById("extendedStoryText");
   const extendedSceneCounter = document.getElementById("extendedSceneCounter");
   const extendedStoryPreviousButton = document.getElementById("extendedStoryPreviousButton");
+  const extendedStoryHomeButton = document.getElementById("extendedStoryHomeButton");
   const extendedStoryNextButton = document.getElementById("extendedStoryNextButton");
   const extendedRiddleScreen = document.getElementById("extendedRiddleScreen");
   const extendedGuardianEmblem = document.getElementById("extendedGuardianEmblem");
@@ -169,6 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const extendedCompletionClueButton = document.getElementById("extendedCompletionClueButton");
   const extendedCompletionActivityButton = document.getElementById("extendedCompletionActivityButton");
   const extendedCompletionMapButton = document.getElementById("extendedCompletionMapButton");
+  const extendedCompletionHomeButton = document.getElementById("extendedCompletionHomeButton");
 
   const required = [
     playButton, instructionsButton, settingsButton, modal, modalTitle, modalBody,
@@ -191,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
     extendedHouseScene, extendedHouseBackdrop, extendedHouseKicker, extendedHouseTitle,
     extendedClueJournalButton, extendedSettingsButton, extendedMapButton, extendedStoryImage,
     extendedStoryDialogue, extendedStorySpeaker, extendedStoryText, extendedSceneCounter,
-    extendedStoryPreviousButton, extendedStoryNextButton, extendedRiddleScreen, extendedGuardianEmblem,
+    extendedStoryPreviousButton, extendedStoryHomeButton, extendedStoryNextButton, extendedRiddleScreen, extendedGuardianEmblem,
     extendedRiddleEyebrow, extendedRiddleTitle, extendedRiddleIntro, extendedRiddlePrompt,
     extendedAnswerChoices, extendedAnswerFeedback, extendedRiddleBackButton, extendedRiddleContinueButton,
     extendedActivityScreen, extendedActivityEyebrow, extendedActivityTitle, extendedActivityInstruction,
@@ -202,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
     extendedCompletionEyebrow, extendedCompletionTitle, extendedCompletionText, extendedCompletionClue,
     extendedCompletionClueWord, extendedCompletionClueCount, extendedNextDestination,
     extendedCompletionReviewButton, extendedCompletionRiddleButton, extendedCompletionClueButton,
-    extendedCompletionActivityButton, extendedCompletionMapButton
+    extendedCompletionActivityButton, extendedCompletionMapButton, extendedCompletionHomeButton
   ];
   if (required.some((element) => !element)) {
     console.error("Halloween Chronicles: a required scene element is missing.");
@@ -745,6 +898,15 @@ document.addEventListener("DOMContentLoaded", () => {
     openModal(
       "GAME SETTINGS",
       `
+        <section class="settings-group" aria-labelledby="audioSettingsTitle">
+          <h3 id="audioSettingsTitle" class="settings-group-title">AUDIO SETTINGS</h3>
+          <p>Choose whether background music plays during your adventure.</p>
+          <label class="setting-row music-setting-row">
+            <input type="checkbox" id="musicEnabledCheckbox" ${musicEnabled ? "checked" : ""}>
+            <span>Enable background music</span>
+          </label>
+          <p class="setting-note">The menu theme plays on the Main Menu. The adventure theme begins when you press Continue after Play.</p>
+        </section>
         <section class="settings-group" aria-labelledby="visualSettingsTitle">
           <h3 id="visualSettingsTitle" class="settings-group-title">VISUAL SETTINGS</h3>
           <p>Customize the visual movement in the game.</p>
@@ -771,6 +933,13 @@ document.addEventListener("DOMContentLoaded", () => {
       "DONE",
       "settings"
     );
+
+    const musicEnabledCheckbox = document.getElementById("musicEnabledCheckbox");
+    if (musicEnabledCheckbox) {
+      musicEnabledCheckbox.addEventListener("change", () => {
+        setMusicEnabled(musicEnabledCheckbox.checked);
+      });
+    }
 
     const reduceMotionCheckbox = document.getElementById("reduceMotionCheckbox");
     if (reduceMotionCheckbox) {
@@ -813,6 +982,7 @@ document.addEventListener("DOMContentLoaded", () => {
   closeModalButton.addEventListener("click", () => closeModal());
   modalConfirmButton.addEventListener("click", () => {
     if (modal.dataset.view === "story") {
+      selectMusicTrack("adventure");
       closeModal(startOpeningScene, delay(500, 30));
     } else {
       closeModal();
@@ -878,6 +1048,42 @@ document.addEventListener("DOMContentLoaded", () => {
     townStoryScene.classList.remove("is-visible", "is-map-fullscreen");
     townStoryScene.setAttribute("aria-hidden", "true");
     mainMenu.classList.remove("is-entering-town");
+    playButton.focus();
+  }
+
+  // Return directly to the game's home page from the final ending without
+  // resetting collected clues, completed activities, or saved learning work.
+  function returnToHomePage() {
+    clearSceneTimer();
+    if (typeof pumpkinSceneTimer !== "undefined" && pumpkinSceneTimer !== null) {
+      window.clearTimeout(pumpkinSceneTimer);
+      pumpkinSceneTimer = null;
+    }
+    if (modalCloseTimer !== null) {
+      window.clearTimeout(modalCloseTimer);
+      modalCloseTimer = null;
+    }
+
+    modal.classList.remove("is-open", "is-closing");
+    modal.setAttribute("aria-hidden", "true");
+    openingScene.classList.remove("is-visible");
+    openingScene.setAttribute("aria-hidden", "true");
+    townStoryScene.classList.remove("is-visible", "is-map-fullscreen");
+    townStoryScene.setAttribute("aria-hidden", "true");
+    pumpkinHouseScene.classList.remove("is-visible");
+    pumpkinHouseScene.setAttribute("aria-hidden", "true");
+    extendedHouseScene.classList.remove("is-visible");
+    extendedHouseScene.setAttribute("aria-hidden", "true");
+    hideExtendedScreens();
+    clueJournalPanel.hidden = true;
+    mapStopCard.hidden = true;
+    townDialogue.setAttribute("aria-hidden", "false");
+    mapFullscreenUI.setAttribute("aria-hidden", "true");
+    mapIsFullscreen = false;
+    mainMenu.classList.remove("is-entering-town");
+
+    // The menu track resumes only when the player's saved music setting is ON.
+    selectMusicTrack("menu");
     playButton.focus();
   }
 
@@ -1542,6 +1748,12 @@ document.addEventListener("DOMContentLoaded", () => {
       ? (extendedReviewReturnTarget === "activity" ? "RETURN TO ACTIVITY" : "RETURN TO COMPLETION")
       : (nextLabel || scene.button);
     extendedStoryNextButton.disabled = false;
+    // Show the direct Home shortcut only on the actual final-adventure ending frame.
+    // Story-review mode keeps its original review navigation unchanged.
+    const isFinalAdventureEndingFrame = extendedIsFinalAdventure
+      && index === total - 1
+      && !extendedReviewReturnTarget;
+    extendedStoryHomeButton.hidden = !isFinalAdventureEndingFrame;
     extendedStoryImage.classList.remove("is-changing");
     extendedStoryDialogue.hidden = false;
     hideExtendedScreens();
@@ -1957,7 +2169,9 @@ document.addEventListener("DOMContentLoaded", () => {
       extendedCompletionRiddleButton.hidden = true;
       extendedCompletionClueButton.hidden = true;
       extendedCompletionMapButton.textContent = "RETURN TO ADVENTURE MAP";
+      extendedCompletionHomeButton.hidden = false;
     } else {
+      extendedCompletionHomeButton.hidden = true;
       const isWitch = extendedHouseType === "witch";
       extendedCompletionEyebrow.textContent = isWitch ? "HOUSE 2 CHALLENGE COMPLETE" : "HOUSE 3 CHALLENGE COMPLETE";
       extendedCompletionTitle.textContent = isWitch ? "WELL DONE, ADVENTURERS!" : "THE FINAL CLUE IS YOURS!";
@@ -2203,6 +2417,7 @@ document.addEventListener("DOMContentLoaded", () => {
   extendedSettingsButton.addEventListener("click", openSettingsModal);
   extendedStoryNextButton.addEventListener("click", advanceExtendedStory);
   extendedStoryPreviousButton.addEventListener("click", goBackExtendedStory);
+  extendedStoryHomeButton.addEventListener("click", returnToHomePage);
   extendedAnswerChoices.addEventListener("click", handleExtendedAnswer);
   extendedRiddleBackButton.addEventListener("click", () => {
     if (extendedRiddleReturnTarget === "completion") showExtendedCompletionScreen(false);
@@ -2230,6 +2445,7 @@ document.addEventListener("DOMContentLoaded", () => {
   extendedCompletionClueButton.addEventListener("click", reviewExtendedClue);
   extendedCompletionActivityButton.addEventListener("click", enterExtendedActivityReviewFromCompletion);
   extendedCompletionMapButton.addEventListener("click", returnToAdventureMap);
+  extendedCompletionHomeButton.addEventListener("click", returnToHomePage);
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;

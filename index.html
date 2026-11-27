@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0C11">
   <meta name="description" content="Halloween Chronicles — A mysterious Halloween adventure.">
   <title>Halloween Chronicles</title>
@@ -509,6 +509,7 @@
             <span class="pumpkin-scene-counter" id="extendedSceneCounter">SCENE 1 OF 4</span>
             <div class="pumpkin-story-nav-buttons">
               <button class="house-secondary-button" id="extendedStoryPreviousButton" type="button" hidden>← PREVIOUS SCENE</button>
+              <button class="house-secondary-button extended-story-home-button" id="extendedStoryHomeButton" type="button" aria-label="Return directly to the Main Menu" hidden>← MAIN MENU</button>
               <button class="town-action-button" id="extendedStoryNextButton" type="button">NEXT SCENE</button>
             </div>
           </div>
@@ -594,14 +595,16 @@
             <button class="house-secondary-button" id="extendedCompletionClueButton" type="button">VIEW COLLECTED CLUE</button>
             <button class="house-secondary-button" id="extendedCompletionActivityButton" type="button">REVIEW ACTIVITY</button>
             <button class="town-action-button" id="extendedCompletionMapButton" type="button">RETURN TO ADVENTURE MAP</button>
+            <button class="house-secondary-button extended-home-button" id="extendedCompletionHomeButton" type="button" hidden>← BACK TO MAIN MENU</button>
           </div>
         </div>
       </section>
     </section>
 
 
-    <!-- BACKGROUND MUSIC -->
+    <!-- BACKGROUND MUSIC: Main Menu and Adventure -->
     <audio id="menuMusic" src="assets/audio/menu-theme.mp3" loop preload="none"></audio>
+    <audio id="adventureMusic" src="assets/audio/adventure-theme.mp3" loop preload="none"></audio>
 
     <!-- MUSIC BUTTON -->
     <button

@@ -26,3 +26,24 @@ FEATURE BEHAVIOR IMPLEMENTED
 
 LIMITATION
 A full graphical browser interaction test could not be run in this execution environment. The project should be opened with Live Server on the user's computer for final visual confirmation. This report does not claim a live test on the user's local browser.
+
+
+FINAL ENDING HOME NAVIGATION PATCH
+[PASS] Final adventure completion screen includes BACK TO MAIN MENU.
+[PASS] The new button is hidden on non-final house completion screens.
+[PASS] Home navigation hides the active adventure layers and returns focus to PLAY.
+[PASS] Home navigation does not reset saved game progress.
+[PASS] Home navigation switches selected audio back to the menu track and respects the saved music ON/OFF setting.
+
+FINAL STORY FRAME — DIRECT MAIN MENU SHORTCUT
+[PASS] Final Old Oak Tree / treasure-opening story frame includes a separate MAIN MENU button.
+[PASS] MAIN MENU button is visible only on the final adventure's actual ending frame; it stays hidden in other scenes and story-review mode.
+[PASS] MAIN MENU button calls the existing returnToHomePage() navigation function directly.
+[PASS] Existing FINISH THE ADVENTURE flow and final completion-screen BACK TO MAIN MENU button remain intact.
+[PASS] Returning Home hides active adventure layers, returns focus to PLAY, and preserves saved progress and the saved music preference.
+[PASS] Node.js syntax check: script.js.
+[PASS] HTML parser: 144 unique IDs; no duplicate IDs.
+[PASS] HTML local asset references: all 26 checked paths exist.
+
+LIMITATION
+The final visual layout still requires a quick browser check on the user's device; this environment performed static and code-level validation only.

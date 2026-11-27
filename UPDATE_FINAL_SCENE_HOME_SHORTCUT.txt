@@ -1,0 +1,20 @@
+HALLOWEEN CHRONICLES V3 — FINAL SCENE HOME SHORTCUT
+
+Update:
+- Added a separate "← MAIN MENU" button to the final treasure-opening story frame at the Old Oak Tree.
+- The new button appears only on the actual final-adventure ending frame. It is hidden in all other scenes and in story-review mode.
+- The button navigates directly to the game's Home / Main Menu using the existing returnToHomePage() function.
+- Returning Home does not reset collected clues, completed activities, saved learning work, or the saved music preference.
+
+Preserved:
+- The existing "FINISH THE ADVENTURE" button and end-of-adventure completion screen.
+- The existing "BACK TO MAIN MENU" button on the completion screen.
+- All original scene art, audio, assets, navigation, and responsive styling, except for the new Home shortcut styling.
+
+Validation completed:
+- JavaScript syntax check passed.
+- HTML IDs checked: 144 unique IDs, no duplicates.
+- 26 local HTML asset paths checked: no missing files.
+- Static wiring checks passed for visibility conditions and direct Home navigation.
+
+Note: A full graphical browser interaction test was not available in this execution environment.

@@ -1,0 +1,33 @@
+HALLOWEEN CHRONICLES — RESPONSIVE + MUSIC UPDATE
+
+Included changes
+- Added assets/audio/adventure-theme.mp3 (the second music track supplied in the project ZIP).
+- Kept assets/audio/menu-theme.mp3 as the Main Menu track.
+- Music is enabled on a first visit; the browser starts playback after the first player interaction. A saved OFF preference stays OFF on later visits.
+- The Main Menu music button turns background music on/off.
+- The Settings Grimoire now includes an Enable background music checkbox.
+- The music preference is saved in localStorage for the current browser/device.
+- When the player presses PLAY and then CONTINUE in the opening Grimoire, the music cross-fades from the menu theme to the adventure theme.
+- The adventure theme stays selected through the story, map, house scenes, activities, reviews, and completion screens.
+- Added responsive layouts for phone portrait, phone landscape, tablet, and laptop/desktop widths.
+- Mobile activity and settings panels can scroll vertically; important buttons and controls have larger touch targets.
+- The fullscreen map keeps its 1671:941 image ratio and its percentage-positioned hotspots aligned on portrait and landscape screens.
+- Added viewport-fit=cover for devices with display cutouts and safe-area insets.
+
+Testing performed
+- JavaScript syntax check with Node.js: passed.
+- CSS parser check with tinycss2: passed (no top-level parse errors).
+- Browser layout checks in Chromium at 320x568, 360x800, 375x812, 390x844, 430x932, 844x390, and 1365x900.
+- No horizontal page overflow found in those tested viewport sizes.
+- Map image/hotspot frame centers checked in phone portrait and compact landscape; aligned after the final CSS adjustment.
+- Audio playback flow checked in Chromium with the supplied MP3 files: enabling music starts the menu track; PLAY > CONTINUE pauses the menu track and starts the adventure track.
+
+Note
+Actual device/browser behavior can vary, especially audio playback policies. The game starts audio only after a player interaction, and the Settings switch can stop it at any point. Please test the published GitHub Pages update on the target phone after replacing the repository files.
+
+
+FINAL ENDING NAVIGATION PATCH
+- Added a dedicated BACK TO MAIN MENU button to the final adventure completion screen only.
+- The button returns directly to the website/game home page without resetting saved game progress.
+- The menu music track is selected again; if the player's saved music setting is OFF, playback remains stopped.
+- The action closes active overlays and hides story/map/activity layers before restoring the Main Menu.
